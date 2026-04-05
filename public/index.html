@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>KUPPET E-Voting</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body class="pb-16">
+  <main class="max-w-6xl mx-auto px-6 pt-14">
+    <section class="shell-card rounded-3xl p-8 md:p-12">
+      <p class="inline-flex rounded-full bg-cyan-400 text-slate-900 px-3 py-1 text-xs font-bold uppercase tracking-wider">KUPPET Union Elections</p>
+      <h1 class="text-4xl md:text-5xl font-bold mt-5 leading-tight">Intelligent E-Voting Platform</h1>
+      <p class="text-slate-300 mt-4 max-w-3xl text-lg">Secure teacher authentication, one-teacher-one-vote integrity, live results, and blockchain-backed vote records for trusted union elections.</p>
+
+      <div class="mt-8 flex flex-wrap gap-4">
+        <a href="./login.html" class="rounded-xl bg-emerald-400 text-slate-900 px-6 py-3 font-semibold">Get Started</a>
+        <a href="./admin.html" class="rounded-xl border border-white/30 px-6 py-3 font-semibold text-slate-100">Admin Access</a>
+      </div>
+
+      <div class="mt-10 grid md:grid-cols-3 gap-4 text-sm">
+        <div class="shell-card rounded-xl p-4">
+          <h2 class="font-semibold text-cyan-200">For Voters</h2>
+          <p class="text-slate-300 mt-1">Login with OTP, choose election, cast one valid vote, and track live results.</p>
+        </div>
+        <div class="shell-card rounded-xl p-4">
+          <h2 class="font-semibold text-cyan-200">For Admins</h2>
+          <p class="text-slate-300 mt-1">Create elections, manage candidates, issue tokens, finalize winners, and archive records.</p>
+        </div>
+        <div class="shell-card rounded-xl p-4">
+          <h2 class="font-semibold text-cyan-200">Integrity</h2>
+          <p class="text-slate-300 mt-1">Votes are chained in an immutable block ledger for tamper-evident auditing.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

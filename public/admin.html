@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>KUPPET Admin Console</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body class="pb-14">
+  <header class="max-w-7xl mx-auto px-6 pt-8 pb-4">
+    <div class="flex flex-wrap items-start justify-between gap-4">
+      <div>
+        <p class="inline-flex rounded-full bg-emerald-400 text-slate-900 px-3 py-1 text-xs font-bold uppercase tracking-wider">Admin Console</p>
+        <h1 class="text-3xl font-bold mt-3">Election Operations</h1>
+        <p class="text-slate-300 mt-1">Manage elections, candidates, token issuance, finalization, and archived records.</p>
+      </div>
+      <div class="text-right">
+        <div id="admin-user-badge" class="text-sm text-slate-200">Loading...</div>
+        <div class="mt-2 flex gap-3 justify-end">
+          <a href="./index.html" class="text-xs text-slate-300 underline">Home</a>
+          <a href="./voter.html" class="text-xs text-sky-300 underline">Voter Dashboard</a>
+          <button id="admin-logout" class="text-xs text-amber-300 underline">Logout</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-7xl mx-auto px-6">
+    <section class="shell-card rounded-2xl p-5 mb-6">
+      <div class="grid gap-6 lg:grid-cols-2">
+        <div class="space-y-5">
+          <div class="rounded-xl border border-white/10 bg-white/5 p-4 space-y-3">
+            <h3 class="font-semibold">Create Election</h3>
+            <input id="create-name" placeholder="Election name" class="w-full rounded-lg px-3 py-2">
+            <div class="grid grid-cols-2 gap-2">
+              <input id="create-starts" type="datetime-local" class="rounded-lg px-3 py-2">
+              <input id="create-ends" type="datetime-local" class="rounded-lg px-3 py-2">
+            </div>
+            <select id="create-status" class="w-full rounded-lg px-3 py-2">
+              <option value="draft">draft</option>
+              <option value="open">open</option>
+              <option value="closed">closed</option>
+            </select>
+            <button id="btn-create-election" class="w-full rounded-lg py-2 bg-emerald-400 text-slate-900 font-semibold">Create Election</button>
+            <p id="create-msg" class="text-xs text-slate-200 min-h-[1.1rem]"></p>
+          </div>
+
+          <div class="rounded-xl border border-white/10 bg-white/5 p-4 space-y-3">
+            <div class="flex items-center justify-between">
+              <h3 class="font-semibold">Selected Election</h3>
+              <button id="btn-refresh-data" class="text-xs text-sky-300 underline">Refresh</button>
+            </div>
+            <select id="selected-election" class="w-full rounded-lg px-3 py-2"></select>
+            <input id="update-name" placeholder="Update name (optional)" class="w-full rounded-lg px-3 py-2">
+            <div class="grid grid-cols-2 gap-2">
+              <input id="update-starts" type="datetime-local" class="rounded-lg px-3 py-2">
+              <input id="update-ends" type="datetime-local" class="rounded-lg px-3 py-2">
+            </div>
+            <select id="update-status" class="w-full rounded-lg px-3 py-2">
+              <option value="">keep current status</option>
+              <option value="draft">draft</option>
+              <option value="open">open</option>
+              <option value="closed">closed</option>
+            </select>
+            <div class="grid grid-cols-2 gap-3">
+              <button id="btn-update-election" class="rounded-lg py-2 bg-violet-300 text-slate-900 font-semibold">Save Changes</button>
+              <button id="btn-delete-election" class="rounded-lg py-2 bg-rose-300 text-slate-900 font-semibold">Delete Election</button>
+            </div>
+            <div class="grid grid-cols-2 gap-3">
+              <button id="btn-finalize-election" class="rounded-lg py-2 bg-cyan-300 text-slate-900 font-semibold">Finalize Winners</button>
+              <button id="btn-archive-election" class="rounded-lg py-2 bg-orange-300 text-slate-900 font-semibold">Archive Election</button>
+            </div>
+            <p id="update-msg" class="text-xs text-slate-200 min-h-[1.1rem]"></p>
+            <div id="winner-summary" class="rounded bg-white/5 border border-white/10 p-2 text-xs min-h-[2.2rem]"></div>
+          </div>
+
+          <div class="rounded-xl border border-white/10 bg-white/5 p-4 space-y-3">
+            <h3 class="font-semibold">Candidates</h3>
+            <input id="candidate-name" placeholder="Candidate name" class="w-full rounded-lg px-3 py-2">
+            <textarea id="candidate-manifesto" placeholder="Manifesto (optional)" class="w-full rounded-lg px-3 py-2"></textarea>
+            <button id="btn-add-candidate" class="w-full rounded-lg py-2 bg-lime-400 text-slate-900 font-semibold">Add Candidate</button>
+            <div id="candidate-list" class="space-y-2 max-h-56 overflow-y-auto"></div>
+            <p id="candidate-msg" class="text-xs text-slate-200 min-h-[1.1rem]"></p>
+          </div>
+
+          <div class="rounded-xl border border-white/10 bg-white/5 p-4 space-y-3">
+            <h3 class="font-semibold">Create Voter</h3>
+            <input id="voter-kuppet-id" placeholder="KUPPET ID (e.g. KUPPET-102)" class="w-full rounded-lg px-3 py-2">
+            <input id="voter-name" placeholder="Teacher name" class="w-full rounded-lg px-3 py-2">
+            <input id="voter-email" type="email" placeholder="Teacher email" class="w-full rounded-lg px-3 py-2">
+            <div class="grid grid-cols-2 gap-2">
+              <input id="voter-phone" placeholder="Phone (optional)" class="w-full rounded-lg px-3 py-2">
+              <select id="voter-admin-flag" class="w-full rounded-lg px-3 py-2">
+                <option value="false">Regular voter</option>
+                <option value="true">Admin voter</option>
+              </select>
+            </div>
+            <button id="btn-create-voter" class="w-full rounded-lg py-2 bg-amber-300 text-slate-900 font-semibold">Create Voter</button>
+            <p id="voter-msg" class="text-xs text-slate-200 min-h-[1.1rem]"></p>
+          </div>
+
+          <div class="rounded-xl border border-white/10 bg-white/5 p-4 space-y-3">
+            <h3 class="font-semibold">Issue Token</h3>
+            <select id="token-voter" class="w-full rounded-lg px-3 py-2"></select>
+            <button id="btn-issue-token" class="w-full rounded-lg py-2 bg-cyan-400 text-slate-900 font-semibold">Issue Token To Selected Voter</button>
+            <p id="token-msg" class="text-xs text-slate-200 min-h-[1.1rem]"></p>
+          </div>
+        </div>
+
+        <div class="rounded-xl border border-white/10 bg-white/5 p-4">
+          <div class="flex items-center justify-between">
+            <h3 class="font-semibold">Live Results and Winners</h3>
+            <span class="text-xs text-slate-300">Auto refresh every 8 seconds</span>
+          </div>
+          <div id="admin-results-all" class="mt-3 space-y-3 max-h-[74vh] overflow-y-auto"></div>
+        </div>
+      </div>
+      <p id="admin-global-msg" class="mt-4 text-sm text-slate-200 min-h-[1.25rem]"></p>
+    </section>
+  </main>
+
+  <script src="./config.js"></script>
+  <script src="./admin.js"></script>
+</body>
+</html>

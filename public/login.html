@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>KUPPET Login</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body class="pb-16">
+  <main class="max-w-4xl mx-auto px-6 pt-14">
+    <section class="shell-card rounded-3xl p-8 md:p-10">
+      <div class="flex items-center justify-between gap-3">
+        <div>
+          <p class="inline-flex rounded-full bg-sky-400 text-slate-900 px-3 py-1 text-xs font-bold uppercase tracking-wider">Secure Login</p>
+          <h1 class="text-3xl font-bold mt-3">Verify with OTP</h1>
+        </div>
+          <a href="./index.html" class="text-xs text-slate-300 underline">Back to Home</a>
+      </div>
+
+      <div class="mt-6 grid gap-4">
+        <input id="auth-email" type="email" placeholder="your registered email" class="rounded-xl px-4 py-3">
+        <div class="grid sm:grid-cols-2 gap-3">
+          <button id="auth-request-otp" class="rounded-xl py-3 bg-cyan-400 text-slate-900 font-semibold">Request OTP</button>
+          <button id="auth-verify-otp" class="rounded-xl py-3 bg-emerald-400 text-slate-900 font-semibold">Verify and Continue</button>
+        </div>
+        <input id="auth-otp" type="text" placeholder="enter 6-digit OTP code" class="rounded-xl px-4 py-3">
+        <p id="auth-message" class="text-sm text-slate-200 min-h-[1.25rem]"></p>
+        <p class="text-xs text-slate-300">In dev mode, OTP appears here. In production, OTP should be sent via SMS/email.</p>
+      </div>
+    </section>
+  </main>
+
+  <script src="./config.js"></script>
+  <script src="./auth.js"></script>
+</body>
+</html>
