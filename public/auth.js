@@ -1,6 +1,14 @@
+const configuredApiBase = window.__APP_CONFIG__?.API_BASE;
+
 const API_BASE =
-  window.__APP_CONFIG__?.API_BASE ??
-  (window.location.port === '3000' ? '' : `http://${window.location.hostname}:3000`);
+  configuredApiBase &&
+  !configuredApiBase.includes('replace-with-your-render-url')
+    ? configuredApiBase.replace(/\/$/, '')
+    : (window.location.port === '3000' ||
+       window.location.hostname.endsWith('.onrender.com')
+        ? ''
+        : `http://${window.location.hostname}:3000`);
+
 
 const byId = (id) => document.getElementById(id);
 let otpCooldownInterval = null;
