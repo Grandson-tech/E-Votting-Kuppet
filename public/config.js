@@ -11,7 +11,7 @@
       ? ''
       : `http://${window.location.hostname}:3000`;
 
-  const PRODUCTION_API_BASE = 'https://REPLACE-WITH-YOUR-RENDER-URL.onrender.com';
+  const PRODUCTION_API_BASE = 'https://e-votting-kuppet.onrender.com';
 
   window.__APP_CONFIG__ = window.__APP_CONFIG__ || {};
   window.__APP_CONFIG__.API_BASE = isLocalHost ? localApiBase : PRODUCTION_API_BASE;
